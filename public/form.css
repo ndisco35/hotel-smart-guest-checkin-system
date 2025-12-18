@@ -1,0 +1,40 @@
+  .form-container {
+            background: #ffffff;
+            padding: 30px 35px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #444;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #4b7bec;
+            box-shadow: 0 0 5px rgba(75, 123, 236, 0.4);
+        }
+
+        button:hover {
+            background: #3867d6;
+        }

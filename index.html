@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Font Awesome CDN -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+  <title> Login page</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f4f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 850px;
+      height: 500px;
+      background: #ffffff;
+      display: flex;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      padding-left:0;
+    }
+
+    .left {
+      width: 60%;
+      background-image: url('public/asset/BG.JPG');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      
+      color: white;
+      justify-content: center;
+      text-align: center;
+      font-weight: bold;
+      padding: 20px;
+      border-bottom-right-radius: 120px;
+      border-top-right-radius: 0;
+      margin-left:0;
+    }
+
+    .right {
+      width: 55%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px;
+    }
+
+    .form-group {
+      width: 400px;
+      margin-right: 2px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 45px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      background: #f0f2f5;
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.1);
+      outline: none;
+    }
+
+    .form-group i {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      transform: translateY(-50%);
+      color: #555;
+      font-size: 18px;
+    }
+
+    button {
+      width: 400px;
+      padding: 14px;
+      background: #074d94;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #495057;
+    }
+  @media (max-width: 800px) {
+     .left{
+        display: none;
+     }
+        .container {
+      width: 90%;
+      height: 500px;
+      background: #ffffff;
+      display: flex;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      padding:5px;
+      justify-content: center;
+      text-align: center;
+    }
+     .right {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px;
+    
+    }
+    #log{
+      color:white;
+    }
+    .container{
+        background-image: url('public/asset/back.JPG');
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat
+    }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="left"><h3 style="margin-top:140px;font-weight: bolder;">
+    SMART GUEST CHECK-IN SYSTEM (SGCS)</h3>
+      <span>The smartest way to manage your guest</span>
+    </div>
+    <div class="right">
+      <img src="public/asset/logo.png" style="width:20%; border-radius:100%;"/>
+      <h1 id="log">Login</h1>
+      <form id="logform">
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" id="errcard">
+          <strong>Error!</strong>
+          <span id="error-card"></span>
+          <button type="button" class="btn-close" data-bs-dissmiss="alert" arial-label="close" onclick="hide();" ></button>
+        </div>
+      <div class="form-group">
+        <i class="fa fa-user" style="color:#074d94"></i>
+        <input type="text" name="username" id="username" placeholder="Username" />
+      </div>
+      <div class="form-group">
+        <i class="fa fa-lock" style="color:#074d94"></i>
+        <input type="password" name="password" id="password" placeholder="Password" />
+      </div>
+      <button stype="submit"><span id="auth"><img src="asset/loaderr.gif"/> Authenticating..</span><span id="btn-log">Login</span></button>
+    </form>
+    </div>
+  </div>
+  <script>
+$('#errcard').hide();
+$('#auth').hide();
+//function to close error message card
+function hide(){
+ $('#errcard').hide(); 
+}
+//function to go to dashboard
+function gotoDashboard(role){
+if(role=="Receptionist"){
+   window.location.href = "public/receptionist/dashboard.php";
+   $('#auth').hide();
+           $('#btn-log').show();
+}
+if(role=="Admin"){
+   window.location.href = "public/admin/admin.php";
+    $('#auth').hide();
+           $('#btn-log').show();
+}
+if(role=="Accountant"){
+   window.location.href = "accountant/dashboard.php";
+    $('#auth').hide();
+           $('#btn-log').show();
+}
+}
+let message= document.getElementById("error-card");
+        //script to add user
+const logform= document.getElementById("logform");
+//const pagination= document.getElementById("pagination");
+ logform.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    //const password = document.getElementById("password").value.trim();
+    const formData = new FormData(logform);
+     const res = await fetch('api/routes/userRoute.php?request=userlogin', {
+      method: "POST",
+      body: formData,
+    });
+    const data = await res.json();
+  if(data.message =="successful"){
+         $('#auth').show();
+           $('#btn-log').hide();
+           setTimeout(gotoDashboard(data.role),2000);
+  }
+      else{
+        $('#errcard').show("slow");
+message.innerHTML= data.message;
+      }
+      
+    }
+ );
+  </script>
+</body>
+</html>
